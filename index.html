@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRUCO! com a Dionísia</title>
+<meta name="claude:search" content="Página de apresentação do jogo de navegador TRUCO! com a Dionísia, um truco paulista com história em desenvolvimento. Mostra a entrada da personagem em vídeo, as dez noites, as trapaças, o caderninho e o que ainda falta, com botão pra jogar a beta.">
+<meta name="description" content="Truco paulista contra uma adversária que rouba, no navegador e de graça. Em desenvolvimento.">
+<meta property="og:title" content="TRUCO! com a Dionísia">
+<meta property="og:description" content="Truco paulista contra uma adversária que rouba. Beta jogável, em desenvolvimento.">
+<meta property="og:image" content="https://manoelmarques10.github.io/truco-da-dionisia/imagens/capa.jpg">
+<meta name="theme-color" content="#060a10">
+<style>
+@font-face{font-family:Cormorant;font-weight:700;font-display:swap;src:url(fontes/cormorant.woff2)}
+@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(fontes/barlow.woff2)}
+@font-face{font-family:Outfit;font-weight:500;font-display:swap;src:url(fontes/outfit-500.woff2)}
+@font-face{font-family:Outfit;font-weight:700;font-display:swap;src:url(fontes/outfit-700.woff2)}
+@font-face{font-family:Caveat;font-display:swap;src:url(fontes/caveat-brush.woff2)}
+:root{color-scheme:dark;--noite:#060a10;--petroleo:#0e2a33;--roxo:#4a2a63;--lavanda:#c7b5dc;--giz:#f0e3f2;--papel:#e9e1e7;--tinta:#1b1424;--ameixa:#5b3576;--ouro:#e0a94a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--noite);color:#ddd2e4;font:500 17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2{margin:0;font-family:Cormorant,Georgia,serif;font-weight:700;color:var(--giz);line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,56px)}
+p{margin:0;max-width:62ch;text-wrap:pretty}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:4px}
+.faixa{padding:clamp(64px,9vw,120px) max(20px,calc((100vw - 1160px)/2))}
+.jogar{display:inline-block;padding:15px 30px 16px;background:var(--ouro);color:#1a1008;font:700 24px/1 Barlow,"Arial Narrow",sans-serif;letter-spacing:.02em;text-decoration:none;box-shadow:5px 5px 0 #000}
+.jogar:hover{background:#f0c069}
+.jogar:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #000}
+.ela{font:24px/1.25 Caveat,cursive;color:var(--lavanda)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.capa{position:relative;min-height:min(100svh,860px);display:grid;align-items:end;overflow:hidden;isolation:isolate}
+.capa video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;z-index:-2}
+.capa::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 38%,rgba(6,10,16,.82) 72%,var(--noite) 97%)}
+.capa div{padding:0 max(20px,calc((100vw - 1160px)/2)) 56px}
+.capa h1{font-size:clamp(62px,11.5vw,148px);letter-spacing:.05em;line-height:.8;text-shadow:3px 4px 0 #000}
+.capa h1 span{display:block;margin-top:.42em;font-size:.32em;letter-spacing:.02em;color:var(--lavanda)}
+.capa p{margin:24px 0 26px;font-size:20px;line-height:1.5;color:#efe6f3;max-width:46ch}
+.capa nav{display:flex;flex-wrap:wrap;align-items:center;gap:18px 24px}
+.itch{color:var(--giz);font-weight:700;text-underline-offset:4px}
+.obra{font-size:16px;line-height:1.4;color:var(--giz);max-width:36ch}
+.obra a{color:var(--ouro);text-underline-offset:3px}
+@media(max-width:700px){.capa{min-height:0;display:block}.capa video{position:static;height:auto;aspect-ratio:1/1;display:block}.capa::after{height:100vw;bottom:auto;background:linear-gradient(transparent 60%,var(--noite) 99%)}.capa div{margin-top:-44px;padding-bottom:40px}.capa p{font-size:18px}}
+</style>
+<header class="capa">
+  <video id="entrada" muted playsinline preload="auto" poster="imagens/capa.jpg" aria-label="As cartas voam pelo bar vazio, uma fumaça roxa se abre e a Dionísia aparece atrás do balcão"><source src="imagens/entrada.mp4" type="video/mp4"></video>
+  <div>
+    <h1>TRUCO! <span>com a Dionísia</span></h1>
+    <p>Você apostou a própria vida no truco e perdeu. Agora está no bar do além, e a dona do bar quer jogar mais dez noites. Ela rouba.</p>
+    <nav>
+      <a class="jogar" href="jogar/index.html">Jogar a beta</a>
+      <a class="itch" href="https://cryingforrainnn.itch.io/truco-com-a-dionisia">Ver no itch.io</a>
+      <span class="obra">Jogo em desenvolvimento, já dá pra zerar. De graça, no navegador. <a href="#estado">Veja o que falta</a></span>
+    </nav>
+  </div>
+</header>
+
+<style>
+.filme{background:#04070c;padding-block:clamp(40px,6vw,72px)}
+.filme video{width:100%;aspect-ratio:16/9;display:block;background:#000}
+</style>
+<section class="faixa filme" id="trailer" aria-label="Trailer">
+  <video controls preload="none" poster="imagens/trailer.jpg"><source src="imagens/trailer.mp4" type="video/mp4"></video>
+</section>
+
+<style>
+.mesa{background:var(--petroleo);display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,5vw,72px);align-items:center}
+.mesa video{width:100%;display:block;box-shadow:10px 10px 0 #061419}
+.mesa p{margin-top:18px}
+@media(max-width:820px){.mesa{grid-template-columns:1fr}.mesa video{order:-1}}
+</style>
+<section class="faixa mesa">
+  <div>
+    <h2>Quem perde a mão, bebe</h2>
+    <p>É truco paulista: vira, manilha, zap, blefe e aposta até doze. Em vez de pontos, cada mão vale doses. Encheu a barra dela, você vence a noite. Encheu a sua, você apaga e volta pra primeira noite.</p>
+    <p>Quanto mais ela bebe, pior joga. E mais fala.</p>
+    <p class="ela">“Senta, docinho. Eu embaralho.”</p>
+  </div>
+  <video id="embaralha" muted loop playsinline preload="metadata" poster="imagens/embaralhando.jpg" aria-label="A Dionísia passando as cartas em arco de uma mão pra outra"><source src="imagens/embaralhando.mp4" type="video/mp4"></video>
+</section>
+
+<style>
+.roubo{position:relative;background:var(--roxo);display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.roubo img{width:100%;height:auto;display:block;box-shadow:-10px 10px 0 #2a1539}
+.roubo ul{margin:20px 0 22px;padding:0;list-style:none;display:grid;gap:8px}
+.roubo li{padding-left:34px;position:relative}
+.roubo li::before{content:"";position:absolute;left:2px;top:3px;width:15px;height:21px;background:url(imagens/costas.webp) center/cover;transform:rotate(-10deg)}
+.roubo b{color:#fff;font-weight:700}
+.peguei{font:700 clamp(54px,7vw,92px)/.9 Barlow,"Arial Narrow",sans-serif;color:var(--giz);text-shadow:4px 4px 0 #1f0d2d}
+@media(max-width:820px){.roubo{grid-template-columns:1fr}}
+</style>
+<section class="faixa roubo">
+  <img src="imagens/flagra.jpg" width="1280" height="720" loading="lazy" alt="Tela do jogo na noite 3: a Dionísia disfarça bebendo depois de ser flagrada">
+  <div>
+    <h2 class="peguei">PEGUEI!</h2>
+    <p style="margin-top:18px">Ela trapaceia na sua frente e você tem poucos segundos pra apertar o botão.</p>
+    <ul>
+      <li><b>Troca a vira</b> e muda a carta mais forte da mão.</li>
+      <li><b>Tira carta da manga</b> quando a mão dela é ruim.</li>
+      <li><b>Empurra dose</b> pra sua barra, na cara dura.</li>
+    </ul>
+    <p>Pegou no flagra, ela bebe e a trapaça é desfeita. Acusou à toa, quem bebe é você.</p>
+  </div>
+</section>
+
+<style>
+.noites{padding-inline:0;background:var(--noite)}
+.noites>div:first-child{padding-inline:max(20px,calc((100vw - 1160px)/2));display:flex;flex-wrap:wrap;gap:20px;align-items:end;justify-content:space-between}
+.noites>div p{margin-top:14px}
+.setas{display:flex;gap:10px}
+.setas button{width:52px;height:52px;border:0;background:var(--roxo);color:var(--giz);cursor:pointer;display:grid;place-items:center}
+.setas button:hover{background:#6a4188}
+.setas svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3}
+#fita{display:flex;gap:22px;margin:36px 0 0;padding:0 max(20px,calc((100vw - 1160px)/2)) 14px;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(20px,calc((100vw - 1160px)/2));scrollbar-color:var(--roxo) transparent}
+#fita li{flex:0 0 min(640px,84vw);scroll-snap-align:start}
+#fita img{width:100%;height:auto;display:block;background:#0c1118}
+#fita h3{margin:16px 0 4px;font:700 28px/1.1 Cormorant,Georgia,serif;color:var(--giz)}
+#fita p{font-size:16px;line-height:1.45}
+#fita .ela{margin-top:8px;font-size:22px}
+</style>
+<section class="faixa noites">
+  <div>
+    <div><h2>Dez noites, dez regras</h2><p>Cada noite muda a mesa, a música e o jeito dela de jogar. Entre uma e outra, ela te dá um coração, que é um poder pra levar pra próxima.</p></div>
+    <div class="setas"><button type="button" id="volta" aria-label="Noite anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><button type="button" id="segue" aria-label="Próxima noite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button></div>
+  </div>
+  <ol id="fita" tabindex="0" aria-label="As dez noites">
+    <li><img src="imagens/noite-1.jpg" width="1280" height="720" loading="lazy" alt="Tela da noite 1"><h3>1. A cadeira vazia</h3><p>Quem encher a barra primeiro perde a noite.</p><p class="ela">“Primeira noite. Vou pegar leve. Mentira.”</p></li>
+    <li><img src="imagens/noite-2.jpg" width="1280" height="720" loading="lazy" alt="Tela da noite 2"><h3>2. Por conta da casa</h3><p>A cada 3 mãos, uma já começa valendo 3.</p><p class="ela">“Hoje tem brinde! Regra nova. Acabei de inventar.”</p></li>
+    <li><img src="imagens/noite-3.jpg" width="1280" height="720" loading="lazy" alt="Tela da noite 3"><h3>3. A luz que falha</h3><p>Em algumas mãos a luz cai e ela joga com a carta coberta.</p><p class="ela">“A luz anda falhando. Juro que não sou eu. ...Talvez um pouquinho.”</p></li>
+    <li><img src="imagens/noite-4.jpg" width="1280" height="720" loading="lazy" alt="Tela da noite 4"><h3>4. Água entre as doses</h3><p>A cada 4 mãos, ela bebe água e tira 1 dose da barra dela.</p><p class="ela">“Hoje eu me cuido. Um copo de água pra cada vergonha.”</p></li>
+    <li><img src="imagens/noite-5.jpg" width="1280" height="720" loading="lazy" alt="Tela da noite 5"><h3>5. Sem volta</h3><p>Correr custa 1 dose a mais, pra você e pra ela.</p><p class="ela">“Hoje quem foge paga. Vale pra mim também, infelizmente.”</p></li>
+    <li><img src="imagens/noite-6.jpg" width="1280" height="720" loading="lazy" alt="Tela da noite 6"><h3>6. Brinde no escuro</h3><p>Tem mão que já começa em 3, e tem mão que ela joga coberto.</p><p class="ela">“Duas regras de uma vez. Eu tava inspirada.”</p></li>
+    <li><img src="imagens/noite-7.jpg" width="1280" height="720" loading="lazy" alt="Tela da noite 7"><h3>7. Mãos rápidas</h3><p>Ela rouba mais. Flagrar vale 4 doses, acusar à toa custa 2.</p><p class="ela">“Tô com os dedos coçando. Repara bem nas minhas mãos.”</p></li>
+    <li><img src="imagens/noite-8.jpg" width="1280" height="720" loading="lazy" alt="Tela da noite 8"><h3>8. O caderninho</h3><p>Ela bebe água a cada 4 mãos, e correr custa 1 dose a mais.</p><p class="ela">“Anotei todos os seus truques. Quase todos. Um eu desenhei.”</p></li>
+    <li><img src="imagens/noite-9.jpg" width="1280" height="720" loading="lazy" alt="Tela da noite 9"><h3>9. Sem conversa fiada</h3><p>Toda mão já começa valendo 3.</p><p class="ela">“Hoje toda mão é séria. Eu também tô tentando ser.”</p></li>
+    <li><img src="imagens/noite-10.jpg" width="1280" height="720" loading="lazy" alt="Tela da noite 10"><h3>10. A última cadeira</h3><p>Brinde, escuro e flagra em dobro. Tudo que ela sabe.</p><p class="ela">“Última. Se for pra você ir, vai ter que me vencer inteira.”</p></li>
+  </ol>
+</section>
+
+<style>
+.caderno{background:var(--papel);color:#33283d}
+.caderno h2{color:var(--tinta)}
+.caderno .duas{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);margin-top:36px}
+.caderno h3{margin:0 0 14px;font:700 30px/1.1 Cormorant,Georgia,serif;color:var(--ameixa)}
+.caderno ul{margin:0;padding:0;list-style:none}
+.caderno li{padding:11px 0;border-bottom:1.5px solid #c9b9cc}
+.caderno b{color:var(--tinta);font-weight:700}
+.caderno .ela{color:var(--ameixa);font-size:28px;margin-top:14px}
+.caderno .recado{margin-top:40px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
+.caderno .jogar{background:var(--ameixa);color:#fff;box-shadow:5px 5px 0 #c3aec9}.caderno .jogar:hover{background:#6f4590}
+@media(max-width:760px){.caderno .duas{grid-template-columns:1fr}}
+</style>
+<section class="faixa caderno" id="estado">
+  <h2>Em desenvolvimento</h2>
+  <p style="margin-top:16px">Esta é a Beta 1.0.0. Dá pra jogar do começo ao fim, mas nada é final: arte, textos, regras e dificuldade ainda podem mudar.</p>
+  <div class="duas">
+    <div>
+      <h3>Já está no jogo</h3>
+      <ul>
+        <li><b>A história inteira</b>, com dez noites e três finais</li>
+        <li><b>Três modos</b>: História, Truco de verdade e Sem pena</li>
+        <li><b>Doze corações</b>, e alguns combinam entre si</li>
+        <li><b>O caderninho</b>, onde ela anota tudo o que você faz</li>
+        <li><b>Trilha própria</b> pra cada noite, que aperta junto com a mesa</li>
+        <li><b>Progresso salvo</b> no seu navegador</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Ainda falta</h3>
+      <ul>
+        <li><b>Gente de fora jogando</b>, pra acertar a dificuldade</li>
+        <li><b>Teste em celular de verdade</b>, no Firefox e no Safari</li>
+        <li><b>Deixar mais leve</b>: hoje são uns 22 MB na primeira vez</li>
+        <li><b>Polir animações e textos</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="recado"><a class="jogar" href="jogar/index.html">Jogar a beta</a><p>Jogue no computador, com o Chrome ou o Edge, e com som. <span id="aviso">Achou um bug? Conte em Issues, no repositório do GitHub.</span></p></div>
+</section>
+
+<style>
+footer{padding-block:44px!important;font-size:15px;line-height:1.55;color:#a99bb4}
+footer p+p{margin-top:8px}
+</style>
+<footer class="faixa">
+  <p>Obra de ficção com bebida alcoólica. Não envolve aposta nem dinheiro de verdade.</p>
+  <p>Imagens feitas com ChatGPT. Código, textos e trilha feitos com Claude. Instrumentos FluidR3. Fontes Cormorant Garamond, Barlow Condensed, Outfit e Caveat Brush, com licença OFL.</p>
+</footer>
+
+<script>
+{
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches, id = i => document.getElementById(i);
+  // a entrada toca uma vez e para com ela no balcão
+  if (!calmo) id('entrada').play().catch(() => {});
+  // o embaralhar só roda quando está na tela
+  if (!calmo) new IntersectionObserver(([e]) => { const v = e.target; e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: 0.3 }).observe(id('embaralha'));
+  const fita = id('fita'), anda = s => fita.scrollBy({ left: s * (fita.children[1].offsetLeft - fita.children[0].offsetLeft), behavior: calmo ? 'auto' : 'smooth' });
+  id('volta').onclick = () => anda(-1); id('segue').onclick = () => anda(1);
+  fita.addEventListener('keydown', e => { const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (s) { e.preventDefault(); anda(s); } });
+  // no GitHub Pages, descobre sozinho o endereço das Issues
+  const dono = location.hostname.match(/^(.+)\.github\.io$/), repo = location.pathname.split('/')[1];
+  if (dono && repo && !repo.includes('.')) { const a = document.createElement('a'); a.href = `https://github.com/${dono[1]}/${repo}/issues`; a.textContent = 'Conte aqui'; id('aviso').replaceChildren('Achou um bug? ', a, '.'); }
+}
+</script>
+</body>
+</html>
